@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños, Medeita!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <audio id="musicaFondo" controls autoplay loop muted>
+    <source src="img/abismo.mp3" type="audio/mpeg">
+    <source src="img/theabyss.mp3" type="audio/mpeg">
+    </audio>
+   
+    <main>
+        <header id="birthdayHeader">
+            <h1>🎉 ¡Feliz Cumpleaños a la señorita maaaas preciosa🪻... 🎉</h1>
+            <h2>💜Medeita💜</h2>
+        </header>
+
+        <div class="gift-container" id="giftContainer">
+            <div class="gift-box" id="giftBox">
+                <div class="lid">
+                    <div class="lid-face top">
+                        <div class="ribbon-h"></div>
+                        <div class="ribbon-v"></div>
+                        <div class="bow"></div>
+                    </div>
+                    <div class="lid-face front">
+                        <div class="ribbon-v"></div>
+                    </div>
+                    <div class="lid-face back">
+                        <div class="ribbon-v"></div>
+                    </div>
+                    <div class="lid-face left">
+                        <div class="ribbon-h"></div>
+                    </div>
+                    <div class="lid-face right">
+                        <div class="ribbon-h"></div>
+                    </div>
+                </div>
+
+                <div class="box-base">
+                    <div class="box-face front">
+                        <div class="ribbon-v"></div>
+                    </div>
+                    <div class="box-face back">
+                        <div class="ribbon-v"></div>
+                    </div>
+                    <div class="box-face left">
+                        <div class="ribbon-h"></div>
+                    </div>
+                    <div class="box-face right">
+                        <div class="ribbon-h"></div>
+                    </div>
+                    <div class="box-face bottom"></div>
+                </div>
+            </div>
+            <div class="click-me">¡Abre la cajita!</div>
+        </div>
+        <div class="reveal-content" id="revealContent">
+            <h3>¡La Amo muchoo Medeitaa!
+                ¡Feliz cumpleañoooos!💜🎉
+            </h3>
+            <div class="carousel-container">
+                <div class="carousel-track" id="carouselTrack">
+                    <img src="img/foto1.jpg" alt="Recuerdo de Medeita 1">
+                    <img src="img/foto2.jpg" alt="Recuerdo de Medeita 2">
+                    <img src="img/foto3.jpg" alt="Recuerdo de Medeita 3">
+                    <img src="img/foto4.jpg" alt="Recuerdo de Medeita 4">
+                    <img src="img/foto5.jpg" alt="Recuerdo de Medeita 5">
+                    <img src="img/foto6.jpg" alt="Recuerdo de Medeita 6">
+                    <img src="img/foto7.jpg" alt="Recuerdo de Medeita 7">
+                    <img src="img/foto8.jpg" alt="Recuerdo de Medeita 8">
+                    <img src="img/foto9.jpg" alt="Recuerdo de Medeita 9">
+
+                </div>
+            </div>
+
+            <img src="img/pastel.jpg" alt="Pastel de cumpleaños" class="birthday-cake">
+            <div class="cat-friends">
+                <img src="img/gato1.jpg" alt="Gato amigo 1">
+                <img src="img/gato2.jpg" alt="Gato amigo 2">
+            </div>
+
+            <button id="nextPageBtn" onclick="location.href='carta.html'">Lee esto➡...</button>
+        
+        
+        </div>
+        
+        <div class="flower-field">
+  <div class="flower">
+    <div class="stem"></div>
+    <div class="petal petal1"></div>
+    <div class="petal petal2"></div>
+    <div class="petal petal3"></div>
+    <div class="petal petal4"></div>
+    <div class="petal petal5"></div>
+    <div class="center"></div>
+  </div>
+
+  <div class="flower">
+    <div class="stem"></div>
+    <div class="petal petal1"></div>
+    <div class="petal petal2"></div>
+    <div class="petal petal3"></div>
+    <div class="petal petal4"></div>
+    <div class="petal petal5"></div>
+    <div class="center"></div>
+  </div>
+
+  <div class="flower">
+    <div class="stem"></div>
+    <div class="petal petal1"></div>
+    <div class="petal petal2"></div>
+    <div class="petal petal3"></div>
+    <div class="petal petal4"></div>
+    <div class="petal petal5"></div>
+    <div class="center"></div>
+  </div>
+</div>
+
+   <div class="flower-field">
+  <div class="flower"></div>
+  <div class="flower"></div>
+  <div class="flower"></div>
+  <div class="flower"></div>
+  <div class="flower"></div>
+</div>
+
+<div class="sky">
+  <div class="moon"></div>
+</div>
+
+
+<script>
+  // Generar pétalos para cada flor automáticamente
+  document.querySelectorAll('.flower').forEach(flower => {
+    const petalCount = 12; // más pétalos para un aspecto más real
+    for (let i = 0; i < petalCount; i++) {
+      const petal = document.createElement('span');
+      petal.style.setProperty('--angle', `${i * (360 / petalCount)}deg`);
+      flower.appendChild(petal);
+    }
+  });
+</script>
+
+
+    </main>
+    <script src="script.js"></script>
+    <script src="particles.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+/* ✨ Estilos para una carta en una noche mágica ✨ */
+
+/* --- Configuración General y Fondo del Cielo --- */
+body.carta-page {
+    margin: 0;
+    padding: 0;
+    font-family: 'Charm', cursive;
+    display: flex;
+    flex-direction: column; /* Alinea la carta y el botón verticalmente */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Oculta lo que se salga de la pantalla */
+    background: linear-gradient(to bottom, #0c0a1f, #2a2a55, #4d3a7d); /* Cielo nocturno oscuro */
+    position: relative;
+}
+
+/* --- Luna (El código que ya creamos) --- */
+.moon {
+    position: absolute;
+    top: 50px;
+    right: 80px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #f5f3e8 5%, #e0e0d8 40%, #b0b0a8 80%);
+    box-shadow: 
+        0 0 30px 8px rgba(245, 243, 232, 0.4),
+        inset -20px -20px 25px rgba(0, 0, 0, 0.25),
+        inset 10px 10px 15px rgba(255, 255, 255, 0.05);
+    animation: moonGlow 7s ease-in-out infinite alternate;
+    z-index: 2; /* Estará por encima del cielo pero detrás de las montañas */
+}
+.moon::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-image: 
+        radial-gradient(circle at 20% 25%, rgba(0, 0, 0, 0.15) 5%, transparent 8%),
+        radial-gradient(circle at 70% 40%, rgba(0, 0, 0, 0.1) 8%, transparent 12%),
+        radial-gradient(circle at 55% 65%, rgba(0, 0, 0, 0.18) 10%, transparent 15%);
+    filter: blur(2px);
+    opacity: 0.9;
+}
+@keyframes moonGlow {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}
+
+/* --- Estrellas Titilantes --- */
+.stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('img/estrellas.png'); /* Usaremos una imagen de estrellas */
+    background-size: cover;
+    animation: twinkle 10s linear infinite;
+    z-index: 1;
+}
+@keyframes twinkle {
+    0% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+    100% { opacity: 0.4; }
+}
+
+
+/* --- Tarjeta de la Carta (con efecto de vidrio esmerilado) --- */
+.letter-container {
+    background: rgba(255, 255, 255, 0.1); /* Fondo muy transparente */
+    color: #f0f0f0; /* Texto claro para contrastar con el fondo oscuro */
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(10px); /* El efecto "frosted glass" */
+    -webkit-backdrop-filter: blur(10px); /* Para compatibilidad */
+    max-width: 800px;
+    width: 90%;
+    text-align: left;
+    animation: slideInUp 1.5s ease-out forwards;
+    z-index: 10; /* La carta estará por encima de todo */
+
+    max-height: 400px; /* Altura visible de la carta, puedes ajustar */
+    overflow-y: auto;  /* Activa el scroll vertical */
+    padding-right: 10px; /* Espacio para que no se pegue la barra */
+    scrollbar-width: thin; /* Hace más delgada la barra (para Firefox) */
+}
+
+/* Estilo de la barra en Chrome, Edge y otros navegadores WebKit */
+.letter-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.letter-container::-webkit-scrollbar-thumb {
+  background-color: rgba(200, 200, 200, 0.6);
+  border-radius: 4px;
+}
+
+.letter-container::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(150, 150, 150, 0.8);
+}
+
+
+/* --- Estilos del texto de la carta --- */
+.letter-container h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3em;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+.letter-container p {
+    margin-bottom: 20px;
+    font-size: 1.1em;
+    color: #e0e0e0;
+    text-align: justify;
+}
+.letter-container .signature {
+    text-align: right;
+    font-style: italic;
+    margin-top: 40px;
+    font-size: 1.3em;
+    font-family: 'Great Vibes', cursive;
+    color: #f0f0f0;
+}
+
+/* --- Botón de Volver --- */
+.back-button {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 12px 28px;
+    font-size: 1.1em;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    margin-top: 30px;
+    z-index: 10;
+}
+.back-button:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Animación de entrada --- */
+@keyframes slideInUp {
+    from { transform: translateY(60px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
